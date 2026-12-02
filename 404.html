@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<!-- as 404.html it can be opened at any address (…/de/): everything relative points at the site's root, /<repo>/ -->
+<script>document.write('<base href="/' + (location.pathname.split("/")[1] || "") + '/">');</script>
+<title>Schritt für Schritt</title>
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png?v=2" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#151515">
+<meta name="apple-mobile-web-app-title" content="Schritt">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700;900&display=swap">
+<style>
+  :root { --paper: #f1ead8; --ink: #151515; --red: #d62f1f; --yellow: #f2b705; --blue: #1f4e9c; --muted: #4b463c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; color: var(--ink); background: var(--paper);
+    font: 17px/1.45 "Jost", "Futura", "Century Gothic", system-ui, sans-serif; overflow: hidden; position: relative; }
+  body::before { content: ""; position: fixed; width: 46vmax; height: 46vmax; border-radius: 50%; background: var(--red); right: -14vmax; top: -16vmax; }
+  body::after { content: ""; position: fixed; width: 22vmax; height: 22vmax; background: var(--blue); left: -6vmax; bottom: -6vmax; }
+  form { position: relative; z-index: 1; width: min(420px, 100%); background: var(--paper); border: 3px solid var(--ink); }
+  .tb { background: var(--ink); color: var(--paper); padding: 14px 20px; font: 900 26px/0.95 "Jost", sans-serif; letter-spacing: -.01em; }
+  .tb span { display: block; } .tb span:nth-child(2) { color: var(--yellow); } .tb span:nth-child(3) { color: var(--red); }
+  .bd { padding: 20px 22px 20px; }
+  .who { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .who i { width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 24px solid var(--blue); flex: none; }
+  .who p { margin: 0; font-weight: 500; }
+  label { display: block; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; }
+  input { width: 100%; font: 18px "Jost", system-ui, sans-serif; padding: 10px 46px 10px 12px; border: 3px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); }
+  input:focus { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .btns { display: flex; justify-content: flex-end; margin-top: 18px; }
+  button.go { font: 700 17px "Jost", sans-serif; letter-spacing: .06em; padding: 11px 26px; border: 0; background: var(--red); color: #fff; cursor: pointer; }
+  button.go:active { background: var(--ink); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .pw { position: relative; }
+  .pw .eye { position: absolute; top: 0; right: 0; width: 46px; height: 100%; margin: 0; padding: 0; background: none; border: 0; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+  .pw .eye:hover { color: var(--ink); }
+  .pw .eye svg { width: 20px; height: 20px; }
+  .pw .eye .off, .pw .eye[aria-pressed="true"] .on { display: none; }
+  .pw .eye[aria-pressed="true"] .off { display: block; }
+  .msg { min-height: 1.4em; margin: 12px 0 0; font-size: 15px; color: var(--red); font-weight: 500; }
+  .note { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  noscript { display: block; text-align: center; }
+</style>
+</head>
+<body>
+<noscript>Esta página necesita JavaScript.</noscript>
+<form id="f" hidden autocomplete="on">
+  <div class="tb"><span>Schritt</span><span>für</span><span>Schritt</span></div>
+  <div class="bd">
+    <div class="who"><i aria-hidden="true"></i><p>Página privada. Escribe la contraseña para entrar.</p></div>
+    <input type="text" name="username" value="schritt" autocomplete="username" hidden>
+    <label for="pw">Contraseña</label>
+    <div class="pw">
+      <input id="pw" type="password" autocomplete="current-password" required autofocus spellcheck="false" autocapitalize="off">
+      <button type="button" class="eye" id="eye" aria-pressed="false" aria-label="Ver la contraseña" title="Ver la contraseña">
+        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>
+      </button>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <p class="note">Este dispositivo queda abierto hasta que pulses «Bloquear».</p>
+    <div class="btns"><button class="go" id="go">Entrar</button></div>
+  </div>
+</form>
+<script>
+(async () => {
+  const $ = s => document.querySelector(s), f = $("#f"), msg = $("#msg");
+  const q = new URLSearchParams(location.search);
+  // where to go once unlocked: Inicio, or the address that was asked for; never off this site
+  let next = q.get("next") || "app/";
+  if (!/^[\w\-./]*(\?[\w=&%.\-]*)?$/.test(next) || next.startsWith("/") || next.includes("..") || next === "" || next === "index.html") next = "app/";
+  const base = "/" + (location.pathname.split("/")[1] || "") + "/";
+  // opened as 404.html (an address that isn't a file before the worker was installed, e.g. de/)
+  const sub = location.pathname.slice(base.length);
+  if (!q.get("next") && sub && sub !== "index.html" && sub !== "404.html" && /^[\w\-./]+$/.test(sub) && !sub.includes("..")) next = sub + location.search;
+  const target = next + location.hash;
+  const ok = "serviceWorker" in navigator && window.crypto?.subtle && window.indexedDB;
+  if (!ok) { f.hidden = false; msg.textContent = "Este navegador no puede abrir la web (hace falta un Chrome, Edge, Firefox o Safari recientes)."; $("#go").disabled = true; return; }
+
+  const idb = () => new Promise((res, rej) => { const r = indexedDB.open("sfs-vault", 1); r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const tx = async (mode, fn) => { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction("k", mode), r = fn(t.objectStore("k")); t.oncomplete = () => { db.close(); res(r?.result); }; t.onerror = () => { db.close(); rej(t.error); }; }); };
+  const reg = await navigator.serviceWorker.register(base + "sw.js", { scope: base, updateViaCache: "none" });
+  try { await reg.update(); } catch {}
+  const nw = reg.installing || reg.waiting;
+  if (nw) await new Promise(res => { const t = setTimeout(res, 5000); nw.addEventListener("statechange", () => { if (nw.state === "activated" || nw.state === "redundant") { clearTimeout(t); res(); } }); });
+  await navigator.serviceWorker.ready;
+  const tell = () => (reg.active || navigator.serviceWorker.controller)?.postMessage("keys-changed");
+  const check = () => new Promise(res => { const ch = new MessageChannel(), t = setTimeout(() => res(false), 4000);
+    ch.port1.onmessage = e => { clearTimeout(t); res(!!e.data); }; (reg.active || navigator.serviceWorker.controller).postMessage({ q: "check" }, [ch.port2]); });
+  const forget = async () => { await tx("readwrite", s => { s.delete("keys"); s.delete("raw"); }); tell(); };
+  const go = () => location.replace(base + target);
+  if (q.get("bad")) await forget();
+  if (await tx("readonly", s => s.count("keys"))) {
+    if (await check()) return go();
+    await forget();
+  }
+  f.hidden = false; $("#pw").focus();
+
+  $("#eye").addEventListener("click", () => {
+    const pw = $("#pw"), show = pw.type === "password", b = $("#eye");
+    pw.type = show ? "text" : "password"; b.setAttribute("aria-pressed", show);
+    b.title = show ? "Ocultar la contraseña" : "Ver la contraseña"; b.setAttribute("aria-label", b.title);
+    pw.focus(); pw.setSelectionRange(pw.value.length, pw.value.length);
+  });
+  f.addEventListener("submit", () => { if ($("#pw").type === "text") $("#eye").click(); }, true);
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const b = $("#go"); b.disabled = true; msg.textContent = ""; b.textContent = "Abriendo…";
+    try {
+      const v = await (await fetch(base + "vault.json", { cache: "no-cache" })).json();
+      const S = crypto.subtle;
+      const pk = await S.importKey("raw", new TextEncoder().encode($("#pw").value.normalize("NFC")), "PBKDF2", false, ["deriveKey"]);
+      const kek = await S.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: unb64(v.salt), iterations: v.iter }, pk, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      let raw;
+      try { raw = new Uint8Array(await S.decrypt({ name: "AES-GCM", iv: unb64(v.iv), additionalData: new TextEncoder().encode("sfs-vault") }, kek, unb64(v.box))); }
+      catch { throw new Error("pw"); }
+      const keys = {
+        enc: await S.importKey("raw", raw.slice(0, 32), "AES-GCM", false, ["encrypt", "decrypt"]),
+        mac: await S.importKey("raw", raw.slice(32, 64), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]),
+      };
+      await tx("readwrite", s => { s.put(keys, "keys"); s.delete("raw"); }); tell();
+      if (!(await check())) { await tx("readwrite", s => s.put(raw, "raw")); tell(); }
+      raw.fill(0);
+      if (!(await check())) { await forget(); throw new Error("sw"); }
+      go();
+    } catch (err) {
+      msg.textContent = err.message === "pw" ? "Contraseña incorrecta."
+        : err.message === "sw" ? "Este navegador no deja abrir la web (bloquea lo que la descifra). Prueba con otro, o sin navegación privada."
+        : "Algo ha fallado. Mira la conexión y vuelve a probar.";
+      b.disabled = false; b.textContent = "Entrar"; $("#pw").select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
